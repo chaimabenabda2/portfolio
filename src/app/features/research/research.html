@@ -1,0 +1,9 @@
+<section class="container page-section">
+  <h1>Research & publications</h1>
+  <a routerLink="/projects/indoor-localization">Explore indoor localization research →</a>
+  <div class="grid pair">
+    @for (paper of papers; track paper.title) {
+      <app-publication-card [paper]="paper" />
+    }
+  </div>
+</section>

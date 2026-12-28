@@ -1,1 +1,55 @@
-<p>project-details works!</p>
+<section class="container page-section">
+  <a routerLink="/projects">← Back to projects</a>
+  @if (project(); as p) {
+    <article>
+      <p>{{ p.projectType }} · {{ p.period }} · {{ p.confidentialityStatus }}</p>
+      <h1>{{ p.title }}</h1>
+      <p>{{ p.overview }}</p>
+      <div class="tags">
+        @for (t of p.technologies; track t) {
+          <app-technology-tag>{{ t }}</app-technology-tag>
+        }
+      </div>
+      <div class="grid pair">
+        <div class="panel">
+          <h2>Problem</h2>
+          <p>{{ p.problem }}</p>
+          <h3>Objective</h3>
+          <p>{{ p.objectives }}</p>
+        </div>
+        <div class="panel">
+          <h2>My role</h2>
+          <p>{{ p.responsibilities }}</p>
+          <h3>Method</h3>
+          <p>{{ p.methodology }}</p>
+        </div>
+      </div>
+      <app-architecture-diagram [steps]="p.architecture" />
+      <h2>Engineering challenges</h2>
+      <p>{{ p.challenges }}</p>
+      <app-results-section [project]="p" />
+      @if (p.publications?.length) {
+        <h2>Publications</h2>
+        <div class="grid pair">
+          @for (paper of p.publications; track paper.title) {
+            <app-publication-card [paper]="paper" />
+          }
+        </div>
+      }
+      @if (p.githubUrl) {
+        <a [href]="p.githubUrl">GitHub ↗</a>
+      }
+      @if (p.publicationUrl) {
+        <a [href]="p.publicationUrl">Publication ↗</a>
+      }
+    </article>
+    <a class="next" [routerLink]="['/projects', next().id]">Next · {{ next().title }} →</a>
+    @if (related().length) {
+      <h2>Related projects</h2>
+      <app-project-gallery [projects]="related()" />
+    }
+  } @else {
+    <h1>Project not found</h1>
+    <p>Check the address or browse the gallery above.</p>
+  }
+</section>

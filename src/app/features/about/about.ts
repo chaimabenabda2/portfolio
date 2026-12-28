@@ -1,9 +1,15 @@
 import { Component } from '@angular/core';
 
+import { profile, interests, expertise } from '../../data/profile';
+import { ExpertiseCard } from '../../shared/expertise-card';
 @Component({
-  imports: [],
   selector: 'app-about',
-  styleUrl: './about.scss',
+  imports: [ExpertiseCard],
   templateUrl: './about.html',
+  styleUrl: './about.scss',
 })
-export class About {}
+export class About {
+  profile = profile;
+  interests = interests;
+  expertise = expertise;
+}

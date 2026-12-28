@@ -1,9 +1,12 @@
 import { Component } from '@angular/core';
-
+import { profile } from '../../data/profile';
+import { RouterLink } from '@angular/router';
 @Component({
-  imports: [],
   selector: 'app-footer',
-  styleUrl: './footer.scss',
   templateUrl: './footer.html',
+  styleUrl: './footer.scss',
+  imports: [RouterLink],
 })
-export class Footer {}
+export class Footer {
+  profile = profile;
+}

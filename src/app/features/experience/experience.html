@@ -1,1 +1,37 @@
-<p>experience works!</p>
+<section class="container page-section">
+  <h1 class="page-title">Professional Experience</h1>
+
+  <div class="timeline">
+    @for (experience of experiences; track experience.company) {
+      <article class="timeline-item">
+        <div class="experience-card">
+          <span class="date">
+            {{ experience.period }}
+          </span>
+
+          <h2>{{ experience.position }}</h2>
+
+          <h3>{{ experience.company }}</h3>
+
+          <p>{{ experience.location }}</p>
+
+          <p>{{ experience.description }}</p>
+
+          <ul>
+            @for (responsibility of experience.responsibilities; track responsibility) {
+              <li>{{ responsibility }}</li>
+            }
+          </ul>
+
+          <div class="technologies">
+            @for (technology of experience.technologies; track technology) {
+              <span class="tech-tag">
+                {{ technology }}
+              </span>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

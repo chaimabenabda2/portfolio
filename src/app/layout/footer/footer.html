@@ -1,1 +1,13 @@
-<p>footer works!</p>
+<footer class="container row">
+  <span>© {{ profile.name }}</span>
+  @if (profile.githubUrl) {
+    <a [href]="profile.githubUrl">GitHub</a>
+  }
+  @if (profile.linkedinUrl) {
+    <a [href]="profile.linkedinUrl">LinkedIn</a>
+  }
+  @if (profile.cvUrl) {
+    <a download [href]="profile.cvUrl">Download CV</a>
+  }
+  <a routerLink="/">Home ↑</a>
+</footer>

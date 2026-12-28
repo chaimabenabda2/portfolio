@@ -1,9 +1,14 @@
 import { Component } from '@angular/core';
-
+import { input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import type { Project } from '../../core/models/project.model';
+import { TechnologyTag } from '../technology-tag';
 @Component({
-  imports: [],
   selector: 'app-project-card',
-  styleUrl: './project-card.scss',
   templateUrl: './project-card.html',
+  styleUrl: './project-card.scss',
+  imports: [RouterLink, TechnologyTag],
 })
-export class ProjectCard {}
+export class ProjectCard {
+  project = input.required<Project>();
+}

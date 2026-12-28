@@ -1,0 +1,23 @@
+<section class="container page-section">
+  <h1>Education & certifications</h1>
+  <div class="grid pair">
+    @for (d of degrees; track d.title) {
+      <article class="panel">
+        <small>{{ d.period }}</small>
+        <h2>{{ d.title }}</h2>
+        <p>{{ d.school }}</p>
+        @if (d.note) {
+          <p>{{ d.note }}</p>
+        }
+      </article>
+    }
+    @for (q of qualifications; track q.title) {
+      <article class="panel">
+        <h2>{{ q.title }}</h2>
+        @for (item of q.items; track item) {
+          <p>{{ item }}</p>
+        }
+      </article>
+    }
+  </div>
+</section>

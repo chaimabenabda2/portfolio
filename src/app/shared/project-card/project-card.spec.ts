@@ -1,21 +1,13 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { projects } from '../../data/projects';
 import { ProjectCard } from './project-card';
-
-describe('ProjectCard', () => {
-  let component: ProjectCard;
-  let fixture: ComponentFixture<ProjectCard>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [ProjectCard],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(ProjectCard);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+it('links each card to its own case study', () => {
+  TestBed.configureTestingModule({ providers: [provideRouter([])] });
+  for (const project of projects) {
+    const fixture = TestBed.createComponent(ProjectCard);
+    fixture.componentRef.setInput('project', project);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('a').href).toContain('/projects/' + project.id);
+  }
 });

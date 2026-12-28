@@ -1,31 +1,37 @@
-<section class="hero">
-  <div class="container">
-
-    <div class="hero-content">
-
-      <p class="greeting">Hello, I'm</p>
-
-      <h1>Chaima Ben Abdallah</h1>
-
-      <h2>Computer Vision & AI Engineer</h2>
-
-      <p class="description">
-        I develop intelligent solutions by combining
-        computer vision, machine learning, image
-        processing and software engineering.
-      </p>
-
+<div class="container">
+  <section class="hero">
+    <div>
+      <small>Engineering portfolio</small>
+      <h1>{{ profile.name }}</h1>
+      <h2>{{ profile.headline }}</h2>
+      <p>{{ profile.summary[0] }}</p>
       <div class="actions">
-        <a routerLink="/projects" class="primary-btn">
-          Explore my projects
-        </a>
-
-        <a routerLink="/about" class="secondary-btn">
-          About me
-        </a>
+        <a class="primary-btn" routerLink="/projects">Explore projects →</a
+        ><a class="secondary-btn" routerLink="/about">About me</a>
       </div>
-
     </div>
-
+    <figure>
+      <img src="foam-scanner.svg" alt="Wireframe of a reconstructed surface" />
+      <figcaption>01 / Surface reconstruction · synthetic illustration</figcaption>
+    </figure>
+  </section>
+  <app-section-title
+    ><h2>Featured projects</h2>
+    <a routerLink="/projects">All projects →</a></app-section-title
+  ><app-project-gallery [projects]="featured" />
+  <section class="summary">
+    <h2>Engineering background</h2>
+    @for (text of profile.summary.slice(1); track text) {
+      <p>{{ text }}</p>
+    }
+  </section>
+  <app-section-title
+    ><h2>Research publications</h2>
+    <a routerLink="/research">Research →</a></app-section-title
+  >
+  <div class="grid pair">
+    @for (paper of papers; track paper.title) {
+      <app-publication-card [paper]="paper" />
+    }
   </div>
-</section>
+</div>

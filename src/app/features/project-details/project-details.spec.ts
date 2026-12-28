@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProjectDetails } from './project-details';
 
@@ -7,6 +8,7 @@ describe('ProjectDetails', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [provideRouter([])],
       imports: [ProjectDetails],
     }).compileComponents();
 

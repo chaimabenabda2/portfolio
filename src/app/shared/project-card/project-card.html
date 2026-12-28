@@ -1,1 +1,14 @@
-<p>project-card works!</p>
+@let p = project();
+><a class="project panel" [routerLink]="['/projects', p.id]"
+  ><img [src]="p.thumbnail.src" [alt]="p.thumbnail.alt" loading="lazy" />
+  <div>
+    <small>{{ p.subtitle }}</small>
+    <h3>{{ p.title }} ↗</h3>
+    <p>{{ p.shortDescription }}</p>
+    <div class="tags">
+      @for (t of p.technologies.slice(0, 3); track t) {
+        <app-technology-tag>{{ t }}</app-technology-tag>
+      }
+    </div>
+  </div></a
+>

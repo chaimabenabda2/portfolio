@@ -1,9 +1,12 @@
 import { Component } from '@angular/core';
+import { EXPERIENCES } from '../../data/experience';
 
 @Component({
-  imports: [],
   selector: 'app-experience',
-  styleUrl: './experience.scss',
+  standalone: true,
   templateUrl: './experience.html',
+  styleUrl: './experience.scss',
 })
-export class Experience {}
+export class Experience {
+  experiences = EXPERIENCES;
+}

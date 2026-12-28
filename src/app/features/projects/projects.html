@@ -1,1 +1,16 @@
-<p>projects works!</p>
+<section class="container page-section">
+  <h1>Projects</h1>
+  <app-project-filter [(query)]="query" [(category)]="category" [(type)]="type" />
+  <p role="status">
+    @if (matching().length) {
+      Showing {{ matching().length }} of {{ total }} projects · Synthetic illustrations
+    } @else {
+      No matches. Try another keyword or reset the filters.
+    }
+  </p>
+  <app-project-gallery [projects]="main()" />
+  @if (extra().length) {
+    <h2>University & personal projects</h2>
+    <app-project-gallery [projects]="extra()" />
+  }
+</section>

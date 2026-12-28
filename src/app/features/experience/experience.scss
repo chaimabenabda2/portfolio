@@ -1,0 +1,61 @@
+.timeline {
+  border-left: 2px solid var(--primary);
+  padding-left: 30px;
+  margin-top: 32px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -38px;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.experience-card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.date {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+h2 {
+  margin: 8px 0;
+}
+
+h3 {
+  color: var(--secondary);
+}
+
+p {
+  margin: 12px 0;
+  color: var(--text-secondary);
+}
+
+ul {
+  padding-left: 20px;
+  margin: 20px 0;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

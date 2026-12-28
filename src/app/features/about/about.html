@@ -1,1 +1,21 @@
-<p>about works!</p>
+<section class="container page-section">
+  <h1>About me</h1>
+  <div class="introduction">
+    <h2>{{ profile.headline }}</h2>
+    @for (text of profile.summary; track text) {
+      <p>{{ text }}</p>
+    }
+  </div>
+  <h2>Areas of expertise</h2>
+  <div class="grid">
+    @for (area of expertise; track area.title) {
+      <app-expertise-card [area]="area" />
+    }
+  </div>
+  <h2>Technical interests</h2>
+  <div class="tags">
+    @for (item of interests; track item) {
+      <span class="tech-tag">{{ item }}</span>
+    }
+  </div>
+</section>
